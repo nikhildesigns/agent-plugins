@@ -1,7 +1,7 @@
 # Nikhil's Agent Plugins
 
 Public plugin marketplace for Nikhil Yadav's macOS apps. Add this repository
-once, then install Moody, LocalEditor, and future plugins independently.
+once, then install Moody, LocalEditor, Riffon, and future plugins independently.
 
 Each plugin contains the integration metadata, MCP configuration, skills, and
 artwork needed by supported agent clients. The signed MCP executable itself is
@@ -14,6 +14,7 @@ or download application binaries.
 | --- | --- | --- |
 | `moody` | Search, review, import, organize, and annotate a local visual-inspiration library. | [Moody](https://usemoody.com) |
 | `localeditor` | Read and revise documents, create Mermaid diagrams, draw spatial Canvases, and compose Pages through LocalEditor Agent Access. | [LocalEditor](https://localeditor.app) |
+| `riffon` | Riff on designs, build live concepts in a worktree, and update your app from a chosen design on the canvas beside it. | [Riffon](https://riffonapp.com) |
 
 ## ChatGPT desktop and Codex
 
@@ -23,11 +24,12 @@ Add the marketplace once:
 codex plugin marketplace add nikhildesigns/agent-plugins
 ```
 
-Install either plugin independently:
+Install any plugin independently:
 
 ```sh
 codex plugin add moody@nikhildesigns-agent-plugins
 codex plugin add localeditor@nikhildesigns-agent-plugins
+codex plugin add riffon@nikhildesigns-agent-plugins
 ```
 
 ## Claude Code
@@ -38,17 +40,18 @@ Add the marketplace once:
 claude plugin marketplace add nikhildesigns/agent-plugins
 ```
 
-Install either plugin independently:
+Install any plugin independently:
 
 ```sh
 claude plugin install moody@nikhildesigns-agent-plugins
 claude plugin install localeditor@nikhildesigns-agent-plugins
+claude plugin install riffon@nikhildesigns-agent-plugins
 ```
 
 ## Requirements
 
 - macOS with the corresponding app installed in `/Applications`.
-- Agent Access enabled in the app.
+- Agent Access enabled in the app (Riffon: **Allow agents** in Settings).
 - A supported agent client running on the same Mac.
 
 These are local `stdio` integrations. They do not make local app data available
@@ -63,6 +66,7 @@ duplicate tools.
 .claude-plugin/marketplace.json        Claude catalog
 plugins/moody/                         Moody plugin package
 plugins/localeditor/                   LocalEditor plugin package
+plugins/riffon/                        Riffon plugin package
 ```
 
 Each plugin owns its version, client manifests, MCP configuration, skills,
@@ -75,5 +79,5 @@ For compatibility with the current Codex plugin loader, each package includes
 ## License
 
 The integration packages in this repository are available under the MIT
-License. The Moody and LocalEditor applications are distributed separately
+License. The Moody, LocalEditor, and Riffon applications are distributed separately
 under their own terms.
