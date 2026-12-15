@@ -16,6 +16,11 @@
       "name": "localeditor",
       "source": "./plugins/localeditor",
       "description": "Read and edit local documents, create Mermaid diagrams, compose Canvas boards and sketches with local images, and build Pages in approved LocalEditor Projects and Scratchpads."
+    },
+    {
+      "name": "riffon",
+      "source": "./plugins/riffon",
+      "description": "Riff on designs, explore live concepts in a worktree, and update your app from a chosen design on the Riffon canvas beside your real app."
     }
   ]
 }

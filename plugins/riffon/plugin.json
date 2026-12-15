@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "riffon",
+  "version": "0.1.0",
+  "description": "Riff on designs, explore live concepts in a worktree, and update your app from a chosen design on the Riffon canvas beside your real app.",
+  "author": {
+    "name": "Nikhil Yadav"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Riffon",
+        "shortDescription": "Design beside your real app",
+        "longDescription": "Make Riffs of frames and live sections of your app, build clickable concepts as routes in a git worktree and show them side by side, sketch new screens with your app's own colours and type, and change the app's code to match the design you pick. Riffon runs on your Mac and never edits your code; your agent does.",
+        "developerName": "Nikhil Yadav",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": [
+          "Make three Riffs on the hero I selected in Riffon.",
+          "Try two clickable versions of the onboarding flow and show them in Riffon.",
+          "Update the app to match the Riff I picked in Riffon."
+        ]
+      }
+    }
+  }
+}

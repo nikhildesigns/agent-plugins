@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "riffon": {
+      "type": "stdio",
+      "command": "/Applications/Riffon.app/Contents/Resources/riffon-mcp"
+    }
+  }
+}
