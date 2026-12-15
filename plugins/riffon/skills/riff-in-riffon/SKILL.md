@@ -38,7 +38,9 @@ session before your first change.
 ## 2. Plan the variations
 
 - Call `begin_agent_activity` with kind `thinking`, the source's `pageId` and
-  its id in `designIds`.
+  its id in `designIds`, as its own call before anything else (see showing
+  your work). Renew it before writing the `riff_on_design` call; if three or
+  more large Riffs would take minutes to write, make them in two calls.
 - Read the source with `get_design`: its layers, ids and boxes.
 - Give each Riff one clear idea, named for that idea; with three or more,
   letter them ("A · Split, photo right"). Vary what the request asks about and
@@ -47,6 +49,14 @@ session before your first change.
 - Default to three Riffs when no number is given; the tool allows up to 12.
 - Match the app: take colours, fonts and spacing from the source or the
   project's styles, not new ones, unless the request is to explore them.
+
+### Edit the capture or rebuild?
+
+Edit a copy of the source when its layers are a usable structure. Rebuild with
+`layers` or `html` when a capture is mostly absolutely positioned, scaled (its
+styles and `get_design` boxes disagree in size), or full of hidden hover-only
+layers; editing that is slower and breaks. Rebuild from what you see in
+`render_design`, reusing its image ids, colours and copy.
 
 ## 3. Make them in one call
 

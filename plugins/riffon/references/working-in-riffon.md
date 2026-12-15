@@ -49,14 +49,33 @@ group's `callItA` field gives the right word.
 
 ## Show your work
 
-The user sees your avatar on the tab bar and the page you work on.
+The user sees your avatar on the tab bar and the page you work on. Thinking is
+the first thing they see, so never skip it.
 
-1. `begin_agent_activity` with kind `thinking` as soon as you start working out
-   a design (with `pageId` and the `designIds` you will change). Your first
-   change turns it into `designing`. Use `changing_code` before editing app files.
-2. `renew_agent_activity` at least every `renewWithinSeconds` it returns.
-3. `finish_agent_activity` when that run of work ends, on success or failure.
-   `reload_app_page` ends a `changing_code` activity by itself.
+1. **Think first, on its own.** Call `begin_agent_activity` with kind
+   `thinking` as soon as you start working out a design, before reading
+   further or writing anything. Send it as its own call and wait for its
+   result: never in the same batch as a change, or the change can land first
+   and the user never sees you thinking.
+   - Pass `pageId` and, in `designIds`, what you are working from or will
+     change (the source of your Riffs, the frame you will edit). Riffon outlines
+     those with "thinking"; with no `designIds` only your avatar shows it.
+   - Don't start with `designing`. Your first change turns `thinking` into
+     `designing` by itself.
+   - Use `changing_code` instead before editing the app's files.
+2. **Keep it alive.** `renew_agent_activity` at least every
+   `renewWithinSeconds` it returns, between calls.
+   - You can't renew while you write a call, and an activity ends about two
+     minutes after its last renewal. Before writing a large call (several
+     Riffs, a whole screen), renew first; if it will take longer than that,
+     split the work into smaller calls.
+   - If a renew answers that the activity has ended, call
+     `begin_agent_activity` again before your next change.
+3. **Finish.** `finish_agent_activity` when that run of work ends, on success
+   or failure. `reload_app_page` ends a `changing_code` activity by itself.
+
+For work that starts on a new canvas page, call `create_canvas_page` first,
+then begin your activity with the `pageId` it returns.
 
 ## Opening app pages
 
@@ -78,6 +97,26 @@ if they agree.
 A screen the app shows without changing its address is a view:
 `list_app_pages` lists the views Riffon has seen, and `open_app_page` takes one
 as `{ route, view }`.
+
+## What works in the background
+
+You can read and change designs, and add frames and pages, in a project that
+is open in the background. Reading and capturing a live app page
+(`read_app_page`, `capture_app_elements`) works only in the project in front:
+if it refuses, ask the user to open that project's tab and select the app
+frame, then try again.
+
+`get_selection` reads the project in front. If it comes back empty while you
+expected a selection, the user may have another project open: say which project
+your session belongs to and ask them to switch to it.
+
+## When a call says no project is open
+
+Before passing that on, check once with `list_designs`. If it reads a canvas,
+the project was still opening: retry the change once. If it doesn't, tell the
+user Riffon has no project open for this folder and ask them to open theirs.
+When your session's folder belongs to a saved project, your work goes there,
+not to whichever project happens to be open.
 
 ## When Riffon is not reachable
 

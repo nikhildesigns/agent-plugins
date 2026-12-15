@@ -29,10 +29,12 @@ for text on the canvas.
 
 ## Create
 
-- `begin_agent_activity` with kind `thinking`, then create.
+- `begin_agent_activity` with kind `thinking` as its own call, then create.
+  For a new page, `create_canvas_page` first and begin with its `pageId`.
 - `create_design` with `layers` or `html` (inline styles or a `<style>` block;
-  inline `<svg>` icons become vector layers). A frame and `replace` need exactly
-  one top-level element.
+  inline `<svg>` icons become vector layers, which is the only way to add
+  vectors). A frame and `replace` need exactly one top-level element. A layers
+  frame needs a `height`; see building layouts.
 - Use `imageFill` on a box for photos; reuse ids from `list_images` instead of
   sending an image again. Images must be links to the image itself, data URLs
   or files inside the project's folder.

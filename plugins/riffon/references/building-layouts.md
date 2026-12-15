@@ -51,8 +51,14 @@ and padding, so flex layouts stay editable.
 
 ## Sizing
 
-- Set the frame's `width`; let its height fit the content unless you are
-  designing a full screen at a fixed viewport height.
+- Set the frame's `width`. A frame made from `html` takes its content's height;
+  a frame made from `layers` does not: without `height` (or a pixel height on
+  its root) it is 300 px tall and clips. Give layer frames a height, then
+  compare it with the root's box in `get_design` and resize to fit.
+- To resize a frame, use the `resize` edit. It changes the root's own width and
+  height only where they equalled the old frame size in pixels, so give the
+  root no fixed height (use `minHeight`), or send a `style` edit for the root's
+  height in the same `update_design` call.
 - Widths when the app gives none: 1440 desktop, 1280 laptop, 768 tablet,
   390 mobile. Use the app's own breakpoints when known. Each width is its own
   frame, named for it.
@@ -98,9 +104,18 @@ and padding, so flex layouts stay editable.
 
 - Photos and pictures: a box with `imageFill` (mode `fill`) and an
   `aspectRatio`, so they crop instead of stretch.
-- Icons: inline SVG or an `img` layer, at one size per context (16, 20 or 24),
-  coloured like the text beside them.
+- Icons and other vectors (arrows, cursors, logos): layer trees have no `svg`
+  layer, so send them as `html` with an inline `<svg>` (in a frame, or an
+  `insert` edit); Riffon turns it into vector layers. Don't fake shapes with
+  CSS borders. Keep one size per context (16, 20 or 24), coloured like the text
+  beside them.
 - Logos and avatars: fixed size, never stretched.
+
+## Editing text
+
+A `text` edit takes a text layer or an element that holds only text. When an
+element also holds other layers, find its text layer's id in `get_design` (it
+is the element's child) and edit that.
 
 ## States and variants
 
