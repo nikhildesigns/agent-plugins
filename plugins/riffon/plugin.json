@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "riffon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Riff on designs, explore live concepts in a worktree, and update your app from a chosen design on the Riffon canvas beside your real app.",
   "author": {
     "name": "Nikhil Yadav"
