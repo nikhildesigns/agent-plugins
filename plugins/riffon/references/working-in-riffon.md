@@ -38,6 +38,12 @@ group's `callItA` field gives the right word.
 - You work in the saved Riffon project that your session's folder belongs to.
   When another project is open, your changes go to that project in the
   background and it gets a tab; tell the user the tab is there.
+- When the user asks you to work somewhere else, call `use_project` first: the
+  project they have open (even an empty one), another saved project by name,
+  or a folder you made for explorations. `use_project` with no input says where
+  you work and lists the user's projects. `list_designs` notes when the user
+  has a different project open than yours; ask before switching if it's unclear
+  which they mean.
 - Riffon never switches projects by itself, never edits app source and never
   runs git. You change the app in your own workspace.
 - Each canvas page shows one checkout (the main folder or a worktree).
@@ -63,14 +69,18 @@ the first thing they see, so never skip it.
    - Don't start with `designing`. Your first change turns `thinking` into
      `designing` by itself.
    - Use `changing_code` instead before editing the app's files.
-2. **Keep it alive.** `renew_agent_activity` at least every
-   `renewWithinSeconds` it returns, between calls.
-   - You can't renew while you write a call, and an activity ends about two
-     minutes after its last renewal. Before writing a large call (several
-     Riffs, a whole screen), renew first; if it will take longer than that,
-     split the work into smaller calls.
+2. **Keep it alive.** Any Riffon call renews it, and it lasts about five
+   minutes after the last one, so it holds while you write a large call.
+   - Call `renew_agent_activity` only across a quiet stretch longer than the
+     `renewWithinSeconds` it returns, such as a long think or code edit with no
+     Riffon calls.
+   - If a call that would take longer than that is coming (many large Riffs),
+     split it into smaller calls.
    - If a renew answers that the activity has ended, call
      `begin_agent_activity` again before your next change.
+   - Older Riffon versions end an activity about two minutes after its last
+     renewal, and only `renew_agent_activity` renews it: there, renew before
+     every large call.
 3. **Finish.** `finish_agent_activity` when that run of work ends, on success
    or failure. `reload_app_page` ends a `changing_code` activity by itself.
 
@@ -112,8 +122,10 @@ your session belongs to and ask them to switch to it.
 
 ## When a call says no project is open
 
-Before passing that on, check once with `list_designs`. If it reads a canvas,
-the project was still opening: retry the change once. If it doesn't, tell the
+A call made while a project opens waits for it, or says it is still opening:
+then try again in a moment. If a call says no project is open, check once with
+`list_designs` before passing that on. If it reads a canvas, the project was
+still opening: retry the change once. If it doesn't, tell the
 user Riffon has no project open for this folder and ask them to open theirs.
 When your session's folder belongs to a saved project, your work goes there,
 not to whichever project happens to be open.

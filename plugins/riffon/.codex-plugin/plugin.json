@@ -1,6 +1,6 @@
 {
   "name": "riffon",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Riff on designs, explore live concepts in a worktree, and update your app from a chosen design on the Riffon canvas beside your real app.",
   "author": {
     "name": "Nikhil Yadav"

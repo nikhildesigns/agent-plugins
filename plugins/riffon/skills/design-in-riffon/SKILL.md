@@ -33,8 +33,8 @@ for text on the canvas.
   For a new page, `create_canvas_page` first and begin with its `pageId`.
 - `create_design` with `layers` or `html` (inline styles or a `<style>` block;
   inline `<svg>` icons become vector layers, which is the only way to add
-  vectors). A frame and `replace` need exactly one top-level element. A layers
-  frame needs a `height`; see building layouts.
+  vectors). A frame and `replace` need exactly one top-level element. Leave out
+  `height` so the frame fits its content; see building layouts.
 - Use `imageFill` on a box for photos; reuse ids from `list_images` instead of
   sending an image again. Images must be links to the image itself, data URLs
   or files inside the project's folder.
@@ -44,9 +44,10 @@ for text on the canvas.
 ## Edit
 
 - Read with `get_design` first and keep its revision.
-- Prefer targeted edits (`style`, `text`, `imageFill`, `insert`, `remove`,
-  `renameLayer`, `move`, `resize`) so the user's layers and ids survive. Use
-  `replace` only for a full redesign the user asked for.
+- Prefer targeted edits (`style`, `text`, `imageFill`, `insert`, `duplicate`,
+  `remove`, `renameLayer`, `move`, `resize`) so the user's layers and ids
+  survive. Use `replace` only for a full redesign the user asked for.
+- On a large design, read only the part you need with `get_design`'s `find`.
 - Send related changes in one `update_design` call: one undo step.
 - If it reports the design changed, the user edited it: read again and reapply.
 - Use the boxes from `get_design` to catch overflow and misalignment.

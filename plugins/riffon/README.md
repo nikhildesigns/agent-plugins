@@ -19,8 +19,11 @@ Before using it:
 
 1. Install [Riffon](https://riffonapp.com) in `/Applications` and open it.
    The skills use agent activity, live-section capture, views and agent canvas
-   pages, which arrive in the release after Riffon 0.8.0. With 0.8.0 the core
-   design tools work and the skills skip the steps whose tools are missing.
+   pages, which arrive in the release after Riffon 0.8.0. Notes placed with
+   Riffs, the `duplicate` edit, `realSize` captures, `use_project` and
+   content-fit frames arrive in the release after Riffon 0.9.0. With an older
+   Riffon the core design tools work, and the skills skip the steps whose tools
+   are missing or fall back to the older way.
 2. In **Settings**, turn on **Allow agents**.
 
 ## Claude Code
