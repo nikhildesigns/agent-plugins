@@ -19,7 +19,8 @@ you add to it.
 | The user's own items | Never move them into your Section, and never wrap the source of your Riffs. Leave it where it is; the Section sits beside it. |
 
 - Sections never nest. Use a group inside a Section for items that must move
-  together (a frame and its note).
+  together (a frame and its note; `riff_on_design` groups a Riff with its note
+  for you).
 - Name a Section for what it explores, not for who made it: "Pricing card:
   emphasis", not "Claude's options" or "Riffs 2".
 - Keep everything inside its Section's box. Before taking an item out, move it
@@ -49,9 +50,16 @@ The name label above each frame is the primary label. Make it carry the idea.
 
 ## Annotations
 
-Annotations are text objects (`create_design` with `type: "text"`) that comment
-on your work. They are canvas notes, not part of the design, so the user must
-never mistake one for design content.
+Annotations are text objects that comment on your work. They are canvas notes,
+not part of the design, so the user must never mistake one for design content.
+
+For Riffs, give notes in the `riff_on_design` call itself: `note` for the
+Section's overview and `riffs[i].note` for a note under one Riff, each
+`{ heading?, text }`. Riffon places, sizes and colours them, groups each Riff
+with its note, and grows the Section. Make notes yourself with `create_design`
+(`type: "text"`) only for work `riff_on_design` doesn't make: frames made from
+scratch, a set you wrapped with `create_section`, or an app frame. If
+`riff_on_design` rejects `note` (an older Riffon), make them yourself as below.
 
 ### When to add one
 
@@ -66,32 +74,41 @@ If the user asks for no notes, or deletes yours, stop adding them.
 
 ### How to write one
 
-- One or two short lines. Lead with the point: "Trades scanability for
-  density." Not "This option explores…".
+- **A note under a Riff or frame:** one line of text, no heading. Lead with the
+  point: "Trades scanability for density." Not "This option explores…". Add a
+  `heading` only when the Riff needs a title of its own beyond its name, which
+  is rare.
+- **An overview:** a short `heading` naming the round ("Hero: three layouts")
+  and `text` of one to three sentences: what the round explores, what you
+  recommend and why, and what you'd like the user to decide.
 - Name the part you mean ("the sticky footer"); agents can't draw arrows, so
   never write "see here" or "↑".
-- Plain words, no headings or bullets inside a note, no emoji.
-- The overview note may be three lines: what the round explores, what you
-  recommend and why, and what you'd like the user to decide.
+- Plain words, no bullets inside a note, no emoji.
 
 ### Where and how it looks
+
+`riff_on_design` does all of this for its own notes. When you place notes
+yourself, match it:
 
 - **Under a frame:** 16 px below its bottom edge, left-aligned with it, as wide
   as the frame (give `width` so it wraps). Put it in the frame's Section
   (`groupId`), then group the note with its frame (`create_group`) so they move
   together.
-- **Overview:** inside the Section, 32 px above the first row, left-aligned
-  with it and as wide as the row. The Section grows to keep its padding.
+- **Overview:** inside the Section, left-aligned with the first row and 64 px
+  above it, which leaves room for the frames' name labels. At most 640 px wide
+  (or the row's width, if narrower), so it reads as a paragraph, not a banner.
+  The Section grows to keep its padding.
 - **Never over a frame or app frame.** A note on top of a design blocks clicks
   and can be dropped into the frame as a layer.
 - **Room:** rows are 80 px apart. If a note would come within 24 px of the row
   below, move the frames below down (`update_design` with `move`) before
   adding it.
-- **Look:** one style for every note on the page: 14 px, line height 1.45, the
-  default text font (no font-family), regular weight, in a muted colour that reads on the
-  Section's fill (dark grey on a light fill, light grey on a dark one). Never
-  the design's accent colour, its typeface or a size that competes with its
-  text. The overview may use 16 px with its first line in medium weight.
+- **Look:** the default text font (no font-family), line height 1.45, regular
+  weight, in a muted colour that reads on the Section's fill (dark grey on a
+  light fill, light grey on a dark one); headings in the strong text colour.
+  Overview: heading 22 px semibold, text 16 px, 4 px apart. Note under a frame:
+  text 15 px (heading, if any, 16 px medium, 2 px above it). Never the design's
+  accent colour, its typeface or a size that competes with its text.
 
 ## Comparing with the source
 

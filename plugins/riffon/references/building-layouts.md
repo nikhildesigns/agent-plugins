@@ -51,14 +51,15 @@ and padding, so flex layouts stay editable.
 
 ## Sizing
 
-- Set the frame's `width`. A frame made from `html` takes its content's height;
-  a frame made from `layers` does not: without `height` (or a pixel height on
-  its root) it is 300 px tall and clips. Give layer frames a height, then
-  compare it with the root's box in `get_design` and resize to fit.
-- To resize a frame, use the `resize` edit. It changes the root's own width and
-  height only where they equalled the old frame size in pixels, so give the
-  root no fixed height (use `minHeight`), or send a `style` edit for the root's
-  height in the same `update_design` call.
+- Set the frame's `width` and leave out `height`: the frame is made as tall as
+  its content, from `html` or `layers`. Give a height only for a fixed screen
+  size (a mobile viewport); if the content is taller, the result warns with
+  both heights, so resize or let it fit.
+- To resize a frame, use the `resize` edit alone: a root sized in pixels takes
+  the new size too.
+- Older Riffon versions make a `layers` frame without a height 300 px tall,
+  and resize the root only where it equalled the old size. There, give layer
+  frames a height and compare it with the root's box in `get_design`.
 - Widths when the app gives none: 1440 desktop, 1280 laptop, 768 tablet,
   390 mobile. Use the app's own breakpoints when known. Each width is its own
   frame, named for it.
@@ -116,6 +117,14 @@ and padding, so flex layouts stay editable.
 A `text` edit takes a text layer or an element that holds only text. When an
 element also holds other layers, find its text layer's id in `get_design` (it
 is the element's child) and edit that.
+
+## Repeated items
+
+For a list of cards, rows or items that share one structure, build one, then
+copy it with a `duplicate` edit: each copy takes its own words (`text`, from
+the old words to the new), styles and inner changes, and the result gives the
+copies' layer ids. It keeps the copies identical in structure and the call
+small. The frame grows to hold them when it fit its content before.
 
 ## States and variants
 
