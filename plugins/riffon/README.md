@@ -21,9 +21,11 @@ Before using it:
    The skills use agent activity, live-section capture, views and agent canvas
    pages, which arrive in the release after Riffon 0.8.0. Notes placed with
    Riffs, the `duplicate` edit, `realSize` captures, `use_project` and
-   content-fit frames arrive in the release after Riffon 0.9.0. With an older
-   Riffon the core design tools work, and the skills skip the steps whose tools
-   are missing or fall back to the older way.
+   content-fit frames arrive in the release after Riffon 0.9.0. Keeping your
+   project across tab switches and the Home page, and app pages added in the
+   background instead of a waiting tab, arrive in the release after Riffon
+   0.11.0. With an older Riffon the core design tools work, and the skills
+   skip the steps whose tools are missing or fall back to the older way.
 2. In **Settings**, turn on **Allow agents**.
 
 ## Claude Code

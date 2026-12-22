@@ -35,9 +35,13 @@ group's `callItA` field gives the right word.
 
 ## Where your work goes
 
-- You work in the saved Riffon project that your session's folder belongs to.
-  When another project is open, your changes go to that project in the
-  background and it gets a tab; tell the user the tab is there.
+- You work in the saved Riffon project that your session's folder belongs to,
+  or, when it belongs to none, the project in front. When another project is
+  in front, or the user is on the Home page, your changes go to your project in
+  the background and it gets a tab; tell the user the tab is there.
+- While a design activity (`thinking` or `designing`) is going, you stay in its
+  project, whatever tab the user opens and even on the Home page. A project you
+  chose with `use_project` stays yours until you disconnect.
 - When the user asks you to work somewhere else, call `use_project` first: the
   project they have open (even an empty one), another saved project by name,
   or a folder you made for explorations. `use_project` with no input says where
@@ -89,20 +93,31 @@ then begin your activity with the `pageId` it returns.
 
 ## Opening app pages
 
-`open_app_page` shows pages from a folder (by default the session's folder).
-Its `server` result tells you what to do next:
+`open_app_page` shows pages from a folder, and the folder decides the project:
+Riffon finds the one for that repo, or makes one for it. Without `folder` it
+uses the folder of the project you work in, else your session's folder. To
+explore an app live while you design in a project without it (an empty one,
+say), pass the app's folder: the pages go to the app's own project, not the one
+you design in.
+
+Riffon never switches projects. In the project in front the pages show at once;
+any other project, or one Riffon just made (`made: true`), gets them in the
+background with a tab. A worktree no page shows yet gets a page of its own,
+named after its branch. The `server` result tells you what to do next:
 
 | Result | Meaning | You |
 | --- | --- | --- |
+| `ready` | the page is showing | ask the user to look at it |
 | `asking` | the user must agree to start the app's servers | tell them to approve in Riffon |
 | `starting` | the page loads once the server answers | wait; nothing to do |
 | `stopped` | nothing is starting it | start the dev server in that folder yourself |
-| `waiting` | added to a background project | tell the user to open its tab |
-| `asked` | a waiting tab was added for a new folder or worktree | tell the user to open it; do not call again |
+| `waiting` | added to a project in the background | tell the user to open its tab; do not call again |
 
-If the user chose Not now on a waiting tab, it arrives as `userAnswers` in your
-next Riffon result. Ask in chat whether to open it later, and call again only
-if they agree.
+Riffon 0.11.0 and earlier ask instead for a folder in no saved project or a
+worktree no page shows: the result is `asked` and a waiting tab appears (tell the
+user to open it, and don't call again), and if they choose Not now it arrives
+as `userAnswers` in your next Riffon result (ask in chat whether to open it
+later).
 
 A screen the app shows without changing its address is a view:
 `list_app_pages` lists the views Riffon has seen, and `open_app_page` takes one
@@ -123,10 +138,12 @@ your session belongs to and ask them to switch to it.
 ## When a call says no project is open
 
 A call made while a project opens waits for it, or says it is still opening:
-then try again in a moment. If a call says no project is open, check once with
-`list_designs` before passing that on. If it reads a canvas, the project was
-still opening: retry the change once. If it doesn't, tell the
-user Riffon has no project open for this folder and ask them to open theirs.
+then try again in a moment. If a call says it has nowhere to work, it says
+what Riffon shows (such as the Home page, with or without a project kept
+behind it) and lists the saved projects: call `use_project` with the one the
+user means, by name, and work there in the background, or ask them which one.
+On Riffon 0.11.0 and earlier, check once with `list_designs` first: if it reads
+a canvas, the project was still opening, so retry the change once.
 When your session's folder belongs to a saved project, your work goes there,
 not to whichever project happens to be open.
 
